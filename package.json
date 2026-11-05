@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-plantuml",
-  "version": "0.16.5",
+  "version": "0.16.6",
   "private": true,
   "description": "PlantUML grammar for tree-sitter",
   "type": "module",
