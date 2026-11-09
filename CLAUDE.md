@@ -15,8 +15,8 @@ Python codebase). Run governance commands from an argos installation with
 this repo as the workspace, e.g.:
 
 ```bash
-source /home/sirope/code/argos/.venv/bin/activate
-cd /home/sirope/code/tree-sitter-plantuml && argos context
+source <argos-checkout>/.venv/bin/activate
+cd <this-repo> && argos context
 ```
 
 Per-artefact `asil:` fields carry the canonical entity value `QM`
