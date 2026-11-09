@@ -18,6 +18,11 @@
 # cibuildwheel reads its own options from pyproject.toml
 # ([tool.cibuildwheel]) so that a local `cibuildwheel` run and this
 # workflow build the same wheel.
+#
+# The upload step uses gh, the GitHub CLI, on purpose: it attaches the
+# assets to the release on the GitHub mirror, where glab does not reach.
+# A documented exception to DDEV-1117, which moved every other gh call in
+# deriva to glab.
 name: wheels
 
 on:
