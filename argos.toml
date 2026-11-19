@@ -75,7 +75,3 @@ sources = [
 ]
 reason = "realised by rules of grammar.js, a DSL no argos reader extracts; design and verification present, design_optional vetoed (DDEV-261); closed by the grammar reader (DDEV-891, retire with DDEV-894)"
 
-[[diagnose.exempt]]
-code = "W-AGGREGATE-UNDECIDED"
-sources = ["CL_TreeSitterPlantuml"]
-reason = "the sheet is the grammar package's boundary over its rule chapters; argos sees no package until a reader extracts grammar.js (DDEV-891, retire with DDEV-894)"
