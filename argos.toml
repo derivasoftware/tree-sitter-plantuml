@@ -74,4 +74,3 @@ sources = [
   "REQ-00033-1",
 ]
 reason = "realised by rules of grammar.js, a DSL no argos reader extracts; design and verification present, design_optional vetoed (DDEV-261); closed by the grammar reader (DDEV-891, retire with DDEV-894)"
-

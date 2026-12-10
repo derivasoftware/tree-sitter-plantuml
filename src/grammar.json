@@ -5234,7 +5234,7 @@
     },
     "identifier": {
       "type": "PATTERN",
-      "value": "\\$?[A-Za-z_]\\w*([.-]\\w+)*"
+      "value": "\\$?[\\p{L}_][\\p{L}\\p{N}_]*([.-][\\p{L}\\p{N}_]+)*"
     },
     "string": {
       "type": "TOKEN",

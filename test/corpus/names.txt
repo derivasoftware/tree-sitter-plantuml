@@ -199,3 +199,27 @@ node o-- Sum
       (identifier)
       (relation_operator)
       (identifier))))
+
+==================
+names with letters beyond ASCII
+==================
+@startuml
+class Configuración
+Año --> Señal : envía
+módulo.Núcleo --> Señal
+@enduml
+---
+
+(source_file
+  (diagram
+    (class_declaration
+      (identifier))
+    (relation
+      (identifier)
+      (relation_operator)
+      (identifier)
+      (label))
+    (relation
+      (identifier)
+      (relation_operator)
+      (identifier))))

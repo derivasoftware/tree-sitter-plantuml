@@ -61,7 +61,11 @@ static const char *const KEYWORDS[] = {
   "legend", "header", "footer",
 };
 
-static bool is_word(int32_t c) { return c == '_' || iswalnum(c); }
+/* A letter beyond ASCII counts as one, as the grammar's identifier takes any
+   Unicode letter (\p{L}): iswalpha knows only ASCII in the C locale the
+   parser runs under, so `Año --> Señal` would stop at the `ñ` (PUML-134). */
+static bool is_alpha(int32_t c) { return iswalpha(c) || c >= 0x80; }
+static bool is_word(int32_t c) { return c == '_' || iswalnum(c) || c >= 0x80; }
 
 static void eat_line(TSLexer *lexer) {
   while (lexer->lookahead != 0 && lexer->lookahead != '\n') {
@@ -82,7 +86,7 @@ static void eat_line(TSLexer *lexer) {
    keeps its exact lexing. */
 
 static bool scan_identifier(TSLexer *lexer, char *head, size_t cap) {
-  if (!(lexer->lookahead == '_' || iswalpha(lexer->lookahead))) return false;
+  if (!(lexer->lookahead == '_' || is_alpha(lexer->lookahead))) return false;
   size_t len = 0;
   while (is_word(lexer->lookahead)) {
     if (head != NULL && len < cap - 1) head[len++] = (char)lexer->lookahead;
@@ -227,7 +231,7 @@ bool tree_sitter_plantuml_external_scanner_scan(
     lexer->advance(lexer, true);
   }
   int32_t c = lexer->lookahead;
-  if (!(c == '_' || c == '$' || iswalpha(c))) return false;
+  if (!(c == '_' || c == '$' || is_alpha(c))) return false;
 
   /* Head identifier, mirroring the grammar: \$?word([.-]word)* */
   char head[24];
@@ -235,6 +239,7 @@ bool tree_sitter_plantuml_external_scanner_scan(
   bool compound = false;
   if (c == '$') { lexer->advance(lexer, false); compound = true; }
   while (is_word(lexer->lookahead)) {
+    if (lexer->lookahead >= 0x80) compound = true; /* every keyword is ASCII */
     if (len < sizeof(head) - 1) head[len++] = (char)lexer->lookahead;
     else compound = true; /* longer than any keyword */
     lexer->advance(lexer, false);
