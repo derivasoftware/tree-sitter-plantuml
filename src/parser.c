@@ -677556,7 +677556,7 @@ TS_PUBLIC const TSLanguage *tree_sitter_plantuml(void) {
     .metadata = {
       .major_version = 0,
       .minor_version = 16,
-      .patch_version = 10,
+      .patch_version = 11,
     },
   };
   return &language;
