@@ -223,3 +223,17 @@ módulo.Núcleo --> Señal
       (identifier)
       (relation_operator)
       (identifier))))
+
+==================
+spaces and signs beyond ASCII are not letters
+==================
+@startuml
+A --> B
+«A» --> B
+@enduml
+---
+
+(source_file
+  (diagram
+    (raw_line)
+    (raw_line)))
