@@ -265,3 +265,24 @@ end
         (relation_operator)
         (identifier)))
     (activity_control)))
+
+==================
+partition named with a letter beyond ASCII
+==================
+@startuml
+start
+partition Preparación {
+  :a;
+}
+stop
+@enduml
+---
+
+(source_file
+  (diagram
+    (activity_control)
+    (partition_block
+      (identifier)
+      (activity_action
+        (action_text)))
+    (activity_control)))

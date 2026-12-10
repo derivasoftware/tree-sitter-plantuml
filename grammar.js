@@ -1031,7 +1031,7 @@ export default grammar({
     // Dotted, optionally hyphenated segments (clients.argos-web.src).
     // A hyphen must be followed by a word character so unspaced relation
     // operators (A--|>B) never lex into the left identifier.
-    identifier: $ => /\$?[A-Za-z_]\w*([.-]\w+)*/,
+    identifier: $ => /\$?[\p{L}_][\p{L}\p{N}_]*([.-][\p{L}\p{N}_]+)*/,
 
     string: $ => token(seq('"', /[^"\n]*/, '"')),
 
