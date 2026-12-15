@@ -28,4 +28,6 @@ note left
 end note
 floating note left : floating text
 :action with stereotype; <<procedure>>
+:multiline
+action body;
 @enduml

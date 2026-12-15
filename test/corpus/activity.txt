@@ -73,3 +73,110 @@ stop
     (activity_action
       (action_text))
     (activity_control)))
+
+==================
+a multiline action is one action whose text spans its lines
+==================
+@startuml
+start
+:first line
+second line;
+:one
+
+three;
+#pink:colored
+lines;
+:after;
+stop
+@enduml
+---
+
+(source_file
+  (diagram
+    (activity_control)
+    (activity_action
+      (action_text))
+    (activity_action
+      (action_text))
+    (activity_action
+      (action_text))
+    (activity_action
+      (action_text))
+    (activity_control)))
+
+==================
+an action line with no closing semicolon stays raw
+==================
+@startuml
+:never closed
+@enduml
+@startuml
+:next diagram;
+@enduml
+---
+
+(source_file
+  (diagram
+    (raw_line))
+  (diagram
+    (activity_action
+      (action_text))))
+
+==================
+a multiline action ends at the first line that ends in any terminator
+==================
+@startuml
+:first line
+second line|
+:next;
+:sdl
+output>
+:last;
+@enduml
+---
+
+(source_file
+  (diagram
+    (activity_action
+      (action_text))
+    (activity_action
+      (action_text))
+    (activity_action
+      (action_text))
+    (activity_action
+      (action_text))))
+
+==================
+a bracket-closed multiline action leaves the next action its own
+==================
+@startuml
+:a
+b]
+:c;
+@enduml
+---
+
+(source_file
+  (diagram
+    (activity_action
+      (action_text))
+    (activity_action
+      (action_text))))
+
+==================
+an indented @enduml stops a multiline action from running on
+==================
+@startuml
+:never closed
+  @enduml
+@startuml
+:x;
+@enduml
+---
+
+(source_file
+  (diagram
+    (raw_line))
+  (diagram
+    (activity_action
+      (action_text))))

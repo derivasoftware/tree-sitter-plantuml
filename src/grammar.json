@@ -1189,21 +1189,44 @@
           ]
         },
         {
-          "type": "FIELD",
-          "name": "text",
-          "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_action_token"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "text",
+                  "content": {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_action_token"
+                    },
+                    "named": true,
+                    "value": "action_text"
+                  }
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_newline"
+                }
+              ]
             },
-            "named": true,
-            "value": "action_text"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_newline"
+            {
+              "type": "FIELD",
+              "name": "text",
+              "content": {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_multiline_action_token"
+                },
+                "named": true,
+                "value": "action_text"
+              }
+            }
+          ]
         }
       ]
     },
@@ -1215,6 +1238,17 @@
         "content": {
           "type": "PATTERN",
           "value": "(#\\w+)?:[^;\\n]*[;|<>/\\\\\\]][^\\n]*"
+        }
+      }
+    },
+    "_multiline_action_token": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "(#\\w+)?:[^;|<>/\\\\\\]\\n]*\\n([ \\t]*([^@;|<>/\\\\\\] \\t\\r\\n]|[^@ \\t\\r\\n][^\\n]*[^;|<>/\\\\\\] \\t\\r\\n])?[ \\t\\r]*\\n)*([^@\\n][^\\n]*)?[;|<>/\\\\\\]][ \\t\\r]*\\n"
         }
       }
     },

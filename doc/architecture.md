@@ -94,7 +94,7 @@ _cl · `design/lld/grammar/CL_TreeSitterPlantuml.puml`_
 </details>
 
 <details>
-<summary><code>CL_ActivityChapter</code> · traces to <code>REQ-00026-3</code> <code>REQ-00029-1</code></summary>
+<summary><code>CL_ActivityChapter</code> · traces to <code>REQ-00026-4</code> <code>REQ-00029-1</code></summary>
 <ul>
 <li>source: <code>design/lld/grammar/CL_ActivityChapter.puml</code></li>
 <li>verified by: <code>tests/integration/test_grammar.py</code> (2), <code>tests/integration/test_standard_coverage.py</code> (2)</li>

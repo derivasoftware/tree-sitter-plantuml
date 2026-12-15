@@ -1,14 +1,23 @@
 requirement:
-  id: REQ-00026-3
+  id: REQ-00026-4
   title: The grammar shall parse activity actions and swimlanes structurally
   description: >
-    The grammar shall parse single-line activity actions (:text; and the
-    SDL terminators, an optional #color prefix, the backward marker,
+    The grammar shall parse activity actions (:text; and the SDL
+    terminators, an optional #color prefix, the backward marker,
     trailing stereotypes tolerated) as activity_action with the text as
     a child token, and swimlanes (|Name|, colored variant) as swimlane.
-    Multiline action bodies and the braced group, rectangle and card
-    blocks stay raw. Control flow is REQ-00029-1.
+    An action whose first line holds no terminator continues over the
+    following lines up to the first one that ends in a terminator, and is one
+    activity_action whose text spans those lines; with no such line
+    before `@enduml` its lines stay raw. The braced group, rectangle and
+    card blocks stay raw. Control flow is REQ-00029-1.
   rationale: >
+    Revision 4 (PUML-172): a multiline action body (`:first line` and
+    `second line;` on the next line) is the same action PlantUML draws,
+    and the renderer already splits a label on real newlines; while the
+    grammar left it raw the renderer dropped the action from the diagram.
+    Only a first line with no terminator starts it, so every line the
+    single-line token reads keeps its reading (`:User: --> (x)` too).
     Revision 3 (DDEV-464): control flow moved out of this requirement
     into REQ-00029-1 and the colored action head joined the action
     token, so "the rest of the chapter as raw" no longer holds.
@@ -23,7 +32,7 @@ requirement:
     Sequence spacing lines (|||, ||45||) keep falling to raw: the
     swimlane token requires a non-pipe after the first pipe. The
     never-ERROR guarantee is untouched.
-  status: APPROVED
+  status: DRAFT
   asil: QM
   parent_ids:
     - SREQ-00009-1
