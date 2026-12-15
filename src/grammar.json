@@ -1194,8 +1194,17 @@
           "content": {
             "type": "ALIAS",
             "content": {
-              "type": "SYMBOL",
-              "name": "_action_token"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_action_token"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_multiline_action_token"
+                }
+              ]
             },
             "named": true,
             "value": "action_text"
@@ -1215,6 +1224,17 @@
         "content": {
           "type": "PATTERN",
           "value": "(#\\w+)?:[^;\\n]*[;|<>/\\\\\\]][^\\n]*"
+        }
+      }
+    },
+    "_multiline_action_token": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "(#\\w+)?:[^;|<>/\\\\\\]\\n]*\\n(([^@;\\n]([^\\n]*[^; \\t\\r\\n])?)?[ \\t\\r]*\\n)*([^@\\n][^\\n]*)?;[ \\t\\r]*"
         }
       }
     },

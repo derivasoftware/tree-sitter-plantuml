@@ -35,5 +35,5 @@ implemented column reads from that gap, not from missing work.
 | `SREQ-00006-1` | `REQ-00009-1` | `CL_Queries` | `Queries` | 1 | 0 | `VER-00002-3` |
 | `SREQ-00007-2` | `REQ-00015-1`<br>`REQ-00016-2`<br>`REQ-00032-1`<br>`REQ-00033-1` | `CL_Packaging` | `Packaging` | 1 | 1 | `VER-00014-1`<br>`VER-00015-2`<br>`VER-00033-1`<br>`VER-00034-1` |
 | `SREQ-00008-1` | `REQ-00017-1`<br>`REQ-00018-1`<br>`REQ-00019-1`<br>`REQ-00024-1`<br>`REQ-00025-1`<br>`REQ-00030-1` | `CL_Relations`<br>`CL_SequenceChapter` | `Relations`<br>`SequenceChapter` | 6 | 2 | `VER-00016-1`<br>`VER-00017-1`<br>`VER-00018-1`<br>`VER-00025-1`<br>`VER-00026-1`<br>`VER-00031-1` |
-| `SREQ-00009-1` | `REQ-00026-3`<br>`REQ-00029-1` | `CL_ActivityChapter` | `ActivityChapter` | 2 | 2 | `VER-00027-2`<br>`VER-00030-1` |
+| `SREQ-00009-1` | `REQ-00026-4`<br>`REQ-00029-1` | `CL_ActivityChapter` | `ActivityChapter` | 2 | 2 | `VER-00027-3`<br>`VER-00030-1` |
 <!-- /folio -->

@@ -268,17 +268,26 @@ export default grammar({
     // Actions and swimlanes are structural — the consumer is call-level
     // correlation (an action invokes a method; the lane names the
     // receiver) — and so is the control flow around them, which the
-    // GDD's activity model folds into steps (DDEV-464). Single-line
-    // actions only; multiline bodies keep falling to the raw frontier.
+    // GDD's activity model folds into steps (DDEV-464).
     // A #color prefix rides inside the text token: a color alone is no
     // statement, and a split token would leave `#blue:(B)` in ERROR.
+    // An action's text may span lines up to the `;` that ends a later
+    // line (PUML-172): one action_text, newlines inside.
     activity_action: $ => seq(
       optional(field('direction', 'backward')),
-      field('text', alias($._action_token, $.action_text)),
+      field('text', alias(choice($._action_token, $._multiline_action_token), $.action_text)),
       $._newline,
     ),
 
     _action_token: $ => token(prec(1, /(#\w+)?:[^;\n]*[;|<>/\\\]][^\n]*/)),
+
+    // The multiline form only claims what the single-line token cannot:
+    // its first line holds no terminator at all (so `:User: --> (x)` and
+    // every one-line action read as before), the lines between end in
+    // no `;` and never start with `@` (no reach past `@enduml`), and the
+    // last line ends in `;`. With no such line it does not match, and
+    // the lines stay raw as before.
+    _multiline_action_token: $ => token(prec(1, /(#\w+)?:[^;|<>/\\\]\n]*\n(([^@;\n]([^\n]*[^; \t\r\n])?)?[ \t\r]*\n)*([^@\n][^\n]*)?;[ \t\r]*/)),
 
     // Terminals and jumps, one keyword per line. Multi-word closers
     // (`end fork`, `repeat while`, `fork again`) are keyword sequences,

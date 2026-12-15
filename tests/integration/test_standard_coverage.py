@@ -124,7 +124,7 @@ CONSTRUCTS = [
     ("sequence-notes.puml", "hnote over Alice : hexagon", "raw_line"),
     ("sequence-notes.puml", "/ note over Bob : aligned second", "raw_line"),
     # activity chapter (plantuml.com/activity-diagram-beta): actions,
-    # swimlanes and the control flow are structural (REQ-00026-3,
+    # swimlanes and the control flow are structural (REQ-00026-4,
     # REQ-00029-1); nested lines lift to their block.
     # structural promotion waits for a consumer (renderer/LSP evidence)
     ("activity-flow.puml", ":first action;", "activity_action"),
@@ -170,6 +170,7 @@ CONSTRUCTS = [
         ":action with stereotype; <<procedure>>",
         "activity_action",
     ),
+    ("activity-structure.puml", ":multiline", "activity_action"),
 ]
 
 
