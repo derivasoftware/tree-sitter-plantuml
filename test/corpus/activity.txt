@@ -121,3 +121,62 @@ an action line with no closing semicolon stays raw
   (diagram
     (activity_action
       (action_text))))
+
+==================
+a multiline action ends at the first line that ends in any terminator
+==================
+@startuml
+:first line
+second line|
+:next;
+:sdl
+output>
+:last;
+@enduml
+---
+
+(source_file
+  (diagram
+    (activity_action
+      (action_text))
+    (activity_action
+      (action_text))
+    (activity_action
+      (action_text))
+    (activity_action
+      (action_text))))
+
+==================
+a bracket-closed multiline action leaves the next action its own
+==================
+@startuml
+:a
+b]
+:c;
+@enduml
+---
+
+(source_file
+  (diagram
+    (activity_action
+      (action_text))
+    (activity_action
+      (action_text))))
+
+==================
+an indented @enduml stops a multiline action from running on
+==================
+@startuml
+:never closed
+  @enduml
+@startuml
+:x;
+@enduml
+---
+
+(source_file
+  (diagram
+    (raw_line))
+  (diagram
+    (activity_action
+      (action_text))))
